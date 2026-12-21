@@ -1,8 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:test123/const/const.dart';
 import 'package:test123/loginPage/login2.dart';
 
 class WecomeScreen extends StatefulWidget {
+  const WecomeScreen({super.key});
+
   @override
   _WecomeScreenState createState() => _WecomeScreenState();
 }
@@ -55,7 +57,7 @@ class _WecomeScreenState extends State<WecomeScreen> {
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
                 colors: [
-                  kPrinaryColor,
+                  kPrimaryColor,
                   kSecondaryColor,
                 ],
               ),

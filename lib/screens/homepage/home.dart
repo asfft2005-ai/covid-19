@@ -1,5 +1,4 @@
-import 'package:firebase_auth/firebase_auth.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:test123/const/const.dart';
 
 class Home extends StatefulWidget {
@@ -8,8 +7,6 @@ class Home extends StatefulWidget {
 }
 
 class _HomeState extends State<Home> {
-  final FirebaseAuth _auth = FirebaseAuth.instance;
-
   final List symptoms = ['Fever', 'Dry Cough', 'Headache', 'chest pain'];
   final List symptomsImages = ['1.png', '2.png', '3.png', '4.png'];
 
@@ -33,22 +30,16 @@ class _HomeState extends State<Home> {
     'a9.png',
     'a10.png'
   ];
-  void _signout() async {
-    await _auth.signOut();
-    Navigator.pop(context);
-  }
-
   @override
   Widget build(BuildContext context) {
     final Size size = MediaQuery.of(context).size;
-    final height = size.height;
     final width = size.width;
     return Scaffold(
       floatingActionButton: Container(
         height: 50,
         width: width * .9,
         decoration: BoxDecoration(
-          color: kPrinaryColor,
+          color: kPrimaryColor,
           borderRadius: BorderRadius.circular(20),
         ),
         child: Center(
@@ -71,7 +62,7 @@ class _HomeState extends State<Home> {
             height: 280,
             width: double.infinity,
             decoration: BoxDecoration(
-              color: kPrinaryColor,
+              color: kPrimaryColor,
               borderRadius: BorderRadius.only(
                 bottomLeft: Radius.circular(30),
                 bottomRight: Radius.circular(30),
@@ -170,7 +161,7 @@ class _HomeState extends State<Home> {
                       Text(
                         'COVID 19',
                         style: TextStyle(
-                          color: kPrinaryColor,
+                          color: kPrimaryColor,
                           fontSize: 23,
                           fontWeight: FontWeight.w900,
                         ),
@@ -268,7 +259,7 @@ class _HomeState extends State<Home> {
                                 Text(
                                   prevention[index],
                                   style: TextStyle(
-                                    color: kPrinaryColor,
+                                    color: kPrimaryColor,
                                     fontSize: 15,
                                     fontWeight: FontWeight.w700,
                                   ),
@@ -315,7 +306,7 @@ class _HomeState extends State<Home> {
                           Text(
                             "CASES",
                             style: TextStyle(
-                              color: kPrinaryColor,
+                              color: kPrimaryColor,
                               fontSize: 15,
                               fontWeight: FontWeight.w700,
                             ),

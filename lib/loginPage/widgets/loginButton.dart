@@ -1,10 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:test123/const/const.dart';
 
 class LoginButton extends StatelessWidget {
   final String name;
 
-  const LoginButton({this.name = "hi"});
+  const LoginButton({super.key, this.name = "hi"});
 
   @override
   Widget build(BuildContext context) {
@@ -12,13 +12,13 @@ class LoginButton extends StatelessWidget {
       height: 50,
       width: double.infinity,
       // color: Colors.red,
-      decoration: BoxDecoration(
+      decoration: const BoxDecoration(
         borderRadius: BorderRadius.all(
           Radius.circular(40),
         ),
         gradient: LinearGradient(
           colors: [
-            kPrinaryColor,
+            kPrimaryColor,
             kSecondaryColor,
           ],
           begin: Alignment.topLeft,
@@ -28,7 +28,7 @@ class LoginButton extends StatelessWidget {
       child: Center(
         child: Text(
           name,
-          style: TextStyle(
+          style: const TextStyle(
             fontWeight: FontWeight.bold,
             color: Colors.white,
             fontSize: 18,

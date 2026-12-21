@@ -1,9 +1,11 @@
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:test123/const/const.dart';
 import 'package:test123/screens/homepage/home.dart';
 
 class Login2 extends StatefulWidget {
+  const Login2({super.key});
+
   @override
   _Login2State createState() => _Login2State();
 }
@@ -17,13 +19,13 @@ class _Login2State extends State<Login2> {
     });
   }
 
-  Future<void> _showMyDialog(message) async {
+  Future<void> _showMyDialog(String message) async {
     return showDialog<void>(
       context: context,
       barrierDismissible: false, // user must tap button!
       builder: (BuildContext context) {
         return AlertDialog(
-          title: Text('Alert'),
+          title: const Text('Alert'),
           content: SingleChildScrollView(
             child: ListBody(
               children: <Widget>[
@@ -33,7 +35,7 @@ class _Login2State extends State<Login2> {
           ),
           actions: <Widget>[
             TextButton(
-              child: Text('Ok'),
+              child: const Text('Ok'),
               onPressed: () {
                 Navigator.of(context).pop();
               },
@@ -48,7 +50,6 @@ class _Login2State extends State<Login2> {
   final TextEditingController pass = TextEditingController();
   final TextEditingController conPass = TextEditingController();
 
-  bool _success = false;
   String _userEmail = '';
 
   final FirebaseAuth _auth = FirebaseAuth.instance;
@@ -64,20 +65,18 @@ class _Login2State extends State<Login2> {
       _showMyDialog("Password Not Match");
     } else {
       try {
-        final User user = (await _auth.createUserWithEmailAndPassword(
+        final UserCredential credential =
+            await _auth.createUserWithEmailAndPassword(
           email: email.text,
           password: pass.text,
-        ))
-            .user;
+        );
+        final User? user = credential.user;
 
         if (user != null) {
           setState(() {
-            _success = true;
-            _userEmail = user.email;
-            _showMyDialog(_userEmail + ' Success');
+            _userEmail = user.email ?? '';
+            _showMyDialog('$_userEmail Success');
           });
-        } else {
-          _success = false;
         }
       } catch (e) {}
     }
@@ -92,21 +91,19 @@ class _Login2State extends State<Login2> {
       _showMyDialog("Password must be greater than 6 chareter");
     } else {
       try {
-        final User user = (await _auth.signInWithEmailAndPassword(
+        final UserCredential credential =
+            await _auth.signInWithEmailAndPassword(
           email: email.text,
           password: pass.text,
-        ))
-            .user;
+        );
+        final User? user = credential.user;
 
         if (user != null) {
           setState(() {
-            _success = true;
-            _userEmail = user.email;
+            _userEmail = user.email ?? '';
             Navigator.push(
                 context, MaterialPageRoute(builder: (context) => Home()));
           });
-        } else {
-          _success = false;
         }
       } catch (e) {
         _showMyDialog("Email or Password is wrong ");
@@ -125,7 +122,7 @@ class _Login2State extends State<Login2> {
         children: [
           Container(
             constraints: BoxConstraints.expand(height: height * .65),
-            decoration: BoxDecoration(
+            decoration: const BoxDecoration(
               image: DecorationImage(
                 image: AssetImage('assets/images/loginBG.jpg'),
                 fit: BoxFit.cover,
@@ -133,8 +130,8 @@ class _Login2State extends State<Login2> {
             ),
           ),
           Container(
-            constraints: BoxConstraints.expand(),
-            decoration: BoxDecoration(
+            constraints: const BoxConstraints.expand(),
+            decoration: const BoxDecoration(
               color: Colors.black38,
             ),
           ),
@@ -146,20 +143,20 @@ class _Login2State extends State<Login2> {
               child: Container(
                 height: height * .6,
                 width: width,
-                decoration: BoxDecoration(
+                decoration: const BoxDecoration(
                   color: Color(0xffeeeeee),
                 ),
               ),
             ),
           ),
           Container(
-            padding: EdgeInsets.symmetric(horizontal: 30),
-            constraints: BoxConstraints.expand(),
+            padding: const EdgeInsets.symmetric(horizontal: 30),
+            constraints: const BoxConstraints.expand(),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Text(
+                const Text(
                   "Welcome",
                   style: TextStyle(
                     color: Colors.white,
@@ -167,22 +164,22 @@ class _Login2State extends State<Login2> {
                     fontWeight: FontWeight.bold,
                   ),
                 ),
-                SizedBox(height: 5),
+                const SizedBox(height: 5),
                 Text(
                   _showLogin
                       ? "Login to your account"
                       : "Sign up to your account",
-                  style: TextStyle(
+                  style: const TextStyle(
                     color: Colors.white,
                     fontSize: 20,
                     fontWeight: FontWeight.normal,
                   ),
                 ),
-                SizedBox(height: 30),
+                const SizedBox(height: 30),
                 Container(
                   padding: const EdgeInsets.all(20),
                   height: 350,
-                  decoration: BoxDecoration(
+                  decoration: const BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.all(
                       Radius.circular(20),
@@ -190,34 +187,34 @@ class _Login2State extends State<Login2> {
                   ),
                   child: Column(
                     children: [
-                      SizedBox(height: 25),
+                      const SizedBox(height: 25),
                       TextField(
-                        decoration: InputDecoration(hintText: "Email"),
+                        decoration: const InputDecoration(hintText: "Email"),
                         controller: email,
                       ),
-                      SizedBox(height: 25),
+                      const SizedBox(height: 25),
                       TextField(
-                        decoration: InputDecoration(hintText: "Password"),
+                        decoration: const InputDecoration(hintText: "Password"),
                         controller: pass,
                       ),
-                      SizedBox(height: 25),
+                      const SizedBox(height: 25),
                       _showLogin
-                          ? SizedBox()
+                          ? const SizedBox()
                           : TextField(
-                              decoration:
-                                  InputDecoration(hintText: "Confirm Password"),
+                              decoration: const InputDecoration(
+                                  hintText: "Confirm Password"),
                               controller: conPass,
                             ),
-                      SizedBox(height: 25),
+                      const SizedBox(height: 25),
                       Container(
                         height: 60,
                         width: double.infinity,
-                        decoration: BoxDecoration(
+                        decoration: const BoxDecoration(
                           borderRadius: BorderRadius.all(
                             Radius.circular(40),
                           ),
                           gradient: LinearGradient(
-                            colors: [kPrinaryColor, kSecondaryColor],
+                            colors: [kPrimaryColor, kSecondaryColor],
                           ),
                         ),
                         child: Center(
@@ -225,7 +222,7 @@ class _Login2State extends State<Login2> {
                             onTap: _showLogin ? _login : _signup,
                             child: Text(
                               _showLogin ? "Login" : 'Signup',
-                              style: TextStyle(
+                              style: const TextStyle(
                                 color: Colors.white,
                                 fontSize: 22,
                                 fontWeight: FontWeight.bold,
@@ -237,7 +234,7 @@ class _Login2State extends State<Login2> {
                     ],
                   ),
                 ),
-                SizedBox(height: 30),
+                const SizedBox(height: 30),
                 Column(
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
@@ -249,7 +246,7 @@ class _Login2State extends State<Login2> {
                           _showLogin
                               ? "Create account? "
                               : "Already have an Account?",
-                          style: TextStyle(
+                          style: const TextStyle(
                             color: Colors.grey,
                             fontSize: 18,
                             // fontWeight: FontWeight.bold,
@@ -259,8 +256,8 @@ class _Login2State extends State<Login2> {
                           onTap: _toggle,
                           child: Text(
                             _showLogin ? "Sign up" : "Login",
-                            style: TextStyle(
-                              color: kPrinaryColor,
+                            style: const TextStyle(
+                              color: kPrimaryColor,
                               fontSize: 18,
                               fontWeight: FontWeight.bold,
                             ),

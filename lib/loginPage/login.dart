@@ -1,5 +1,5 @@
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:test123/const/const.dart';
 import 'package:test123/screens/homepage/home.dart';
 
@@ -8,10 +8,10 @@ import 'widgets/loginButton.dart';
 // import '../funtions/authFuntions.dart';
 
 class MyHomePage extends StatefulWidget {
-  MyHomePage({@required this.title, this.name});
+  const MyHomePage({super.key, required this.title, this.name});
 
   final String title;
-  final String name;
+  final String? name;
 
   @override
   _MyHomePageState createState() => _MyHomePageState();
@@ -22,7 +22,6 @@ class _MyHomePageState extends State<MyHomePage> {
   final TextEditingController pass = TextEditingController();
   final TextEditingController conPass = TextEditingController();
 
-  bool _success = false;
   String _userEmail = '';
 
   bool _showLogin = true;
@@ -40,20 +39,18 @@ class _MyHomePageState extends State<MyHomePage> {
       _showMyDialog("Password Not Match");
     } else {
       try {
-        final User user = (await _auth.createUserWithEmailAndPassword(
+        final UserCredential credential =
+            await _auth.createUserWithEmailAndPassword(
           email: email.text,
           password: pass.text,
-        ))
-            .user;
+        );
+        final User? user = credential.user;
 
         if (user != null) {
           setState(() {
-            _success = true;
-            _userEmail = user.email;
-            _showMyDialog(_userEmail + ' Success');
+            _userEmail = user.email ?? '';
+            _showMyDialog('$_userEmail Success');
           });
-        } else {
-          _success = false;
         }
       } catch (e) {}
     }
@@ -68,21 +65,19 @@ class _MyHomePageState extends State<MyHomePage> {
       _showMyDialog("Password must be greater than 6 chareter");
     } else {
       try {
-        final User user = (await _auth.signInWithEmailAndPassword(
+        final UserCredential credential =
+            await _auth.signInWithEmailAndPassword(
           email: email.text,
           password: pass.text,
-        ))
-            .user;
+        );
+        final User? user = credential.user;
 
         if (user != null) {
           setState(() {
-            _success = true;
-            _userEmail = user.email;
+            _userEmail = user.email ?? '';
             Navigator.push(
                 context, MaterialPageRoute(builder: (context) => Home()));
           });
-        } else {
-          _success = false;
         }
       } catch (e) {
         _showMyDialog("Email or Password is wrong ");
@@ -96,13 +91,13 @@ class _MyHomePageState extends State<MyHomePage> {
     });
   }
 
-  Future<void> _showMyDialog(message) async {
+  Future<void> _showMyDialog(String message) async {
     return showDialog<void>(
       context: context,
       barrierDismissible: false, // user must tap button!
       builder: (BuildContext context) {
         return AlertDialog(
-          title: Text('Alert'),
+          title: const Text('Alert'),
           content: SingleChildScrollView(
             child: ListBody(
               children: <Widget>[
@@ -112,7 +107,7 @@ class _MyHomePageState extends State<MyHomePage> {
           ),
           actions: <Widget>[
             TextButton(
-              child: Text('Ok'),
+              child: const Text('Ok'),
               onPressed: () {
                 Navigator.of(context).pop();
               },
@@ -129,11 +124,11 @@ class _MyHomePageState extends State<MyHomePage> {
     final height = size.height;
     final width = size.width;
     return Scaffold(
-      backgroundColor: Color(0xFFEEEEEE),
+      backgroundColor: const Color(0xFFEEEEEE),
       body: Container(
         height: height,
         width: width,
-        // color: kPrinaryColor,
+        // color: kPrimaryColor,
         child: Stack(
           children: [
             Container(
@@ -144,12 +139,12 @@ class _MyHomePageState extends State<MyHomePage> {
                 borderRadius: BorderRadius.only(
                   bottomRight: Radius.circular(width * 0.7),
                 ),
-                color: Color(0xff4d2778),
-                gradient: LinearGradient(
+                color: const Color(0xff4d2778),
+                gradient: const LinearGradient(
                   colors: [
-                    // kPrinaryColor,
+                    // kPrimaryColor,
                     // Colors.black,
-                    kPrinaryColor,
+                    kPrimaryColor,
                     kSecondaryColor,
                   ],
                   begin: Alignment.topLeft,
@@ -163,7 +158,7 @@ class _MyHomePageState extends State<MyHomePage> {
               child: Container(
                 height: 200,
                 width: 200,
-                decoration: BoxDecoration(
+                decoration: const BoxDecoration(
                   color: Colors.white24,
                   borderRadius: BorderRadius.all(
                     Radius.circular(200),
@@ -177,7 +172,7 @@ class _MyHomePageState extends State<MyHomePage> {
               child: Container(
                 height: 100,
                 width: 100,
-                decoration: BoxDecoration(
+                decoration: const BoxDecoration(
                   color: Colors.white24,
                   borderRadius: BorderRadius.all(
                     Radius.circular(200),
@@ -190,10 +185,10 @@ class _MyHomePageState extends State<MyHomePage> {
               right: 40,
               top: 150,
               child: Container(
-                padding: EdgeInsets.all(25),
+                padding: const EdgeInsets.all(25),
                 height: height * 0.7,
                 width: width * 0.8,
-                decoration: BoxDecoration(
+                decoration: const BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.all(
                     Radius.circular(20),
@@ -211,22 +206,22 @@ class _MyHomePageState extends State<MyHomePage> {
                     Center(
                       child: Text(
                         _showLogin ? "Login" : 'Sign Up',
-                        style: TextStyle(
+                        style: const TextStyle(
                           fontWeight: FontWeight.bold,
-                          color: kPrinaryColor,
+                          color: kPrimaryColor,
                           fontSize: 18,
                         ),
                       ),
                     ),
-                    SizedBox(height: 40),
+                    const SizedBox(height: 40),
                     TextField(
                       controller: email,
-                      decoration: InputDecoration(
+                      decoration: const InputDecoration(
                         prefixIcon: Icon(Icons.mail),
                         labelText: "Enter your Email",
                         labelStyle: TextStyle(
                           fontWeight: FontWeight.bold,
-                          color: kPrinaryColor,
+                          color: kPrimaryColor,
                           fontSize: 18,
                         ),
                         border: OutlineInputBorder(
@@ -238,15 +233,15 @@ class _MyHomePageState extends State<MyHomePage> {
                         ),
                       ),
                     ),
-                    SizedBox(height: 20),
+                    const SizedBox(height: 20),
                     TextField(
                       controller: pass,
-                      decoration: InputDecoration(
+                      decoration: const InputDecoration(
                         prefixIcon: Icon(Icons.visibility),
                         labelText: "Enter your password",
                         labelStyle: TextStyle(
                           fontWeight: FontWeight.bold,
-                          color: kPrinaryColor,
+                          color: kPrimaryColor,
                           fontSize: 18,
                         ),
                         border: OutlineInputBorder(
@@ -258,17 +253,17 @@ class _MyHomePageState extends State<MyHomePage> {
                         ),
                       ),
                     ),
-                    SizedBox(height: 20),
+                    const SizedBox(height: 20),
                     _showLogin
-                        ? SizedBox()
+                        ? const SizedBox()
                         : TextField(
                             controller: conPass,
-                            decoration: InputDecoration(
+                            decoration: const InputDecoration(
                               prefixIcon: Icon(Icons.visibility),
                               labelText: "Confirm your password",
                               labelStyle: TextStyle(
                                 fontWeight: FontWeight.bold,
-                                color: kPrinaryColor,
+                                color: kPrimaryColor,
                                 fontSize: 18,
                               ),
                               border: OutlineInputBorder(
@@ -280,19 +275,19 @@ class _MyHomePageState extends State<MyHomePage> {
                               ),
                             ),
                           ),
-                    SizedBox(height: 3),
-                    SizedBox(height: 40),
+                    const SizedBox(height: 3),
+                    const SizedBox(height: 40),
                     _showLogin
                         ? GestureDetector(
                             onTap: _login,
-                            child: LoginButton(name: "Login"),
+                            child: const LoginButton(name: "Login"),
                           )
                         : GestureDetector(
                             onTap: _signup,
-                            child: LoginButton(name: "Sign Up"),
+                            child: const LoginButton(name: "Sign Up"),
                           ),
-                    SizedBox(height: 20),
-                    SizedBox(height: 20),
+                    const SizedBox(height: 20),
+                    const SizedBox(height: 20),
                   ],
                 ),
               ),
@@ -308,7 +303,7 @@ class _MyHomePageState extends State<MyHomePage> {
                     _showLogin
                         ? "Don't have an account? "
                         : "Already have an account? ",
-                    style: TextStyle(
+                    style: const TextStyle(
                       color: Colors.black,
                       fontSize: 18,
                     ),
@@ -317,7 +312,7 @@ class _MyHomePageState extends State<MyHomePage> {
                     onTap: _toggelButton,
                     child: Text(
                       _showLogin ? "Sign Up" : 'Login',
-                      style: TextStyle(
+                      style: const TextStyle(
                         fontWeight: FontWeight.bold,
                         color: Colors.black,
                         fontSize: 18,
