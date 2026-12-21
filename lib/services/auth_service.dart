@@ -12,18 +12,20 @@ class AuthException implements Exception {
 
 /// Single wrapper around Firebase Authentication for sign up, login and logout.
 class AuthService {
-  AuthService({FirebaseAuth? auth}) : _auth = auth ?? FirebaseAuth.instance;
+  AuthService({this.auth});
 
-  final FirebaseAuth _auth;
+  final FirebaseAuth? auth;
 
-  User? get currentUser => _auth.currentUser;
+  FirebaseAuth get _firebaseAuth => auth ?? FirebaseAuth.instance;
 
-  Future<UserCredential> signIn({
+  User? get currentUser => _firebaseAuth.currentUser;
+
+  Future<void> signIn({
     required String email,
     required String password,
   }) async {
     try {
-      return await _auth.signInWithEmailAndPassword(
+      await _firebaseAuth.signInWithEmailAndPassword(
         email: email.trim(),
         password: password,
       );
@@ -32,12 +34,12 @@ class AuthService {
     }
   }
 
-  Future<UserCredential> register({
+  Future<void> register({
     required String email,
     required String password,
   }) async {
     try {
-      return await _auth.createUserWithEmailAndPassword(
+      await _firebaseAuth.createUserWithEmailAndPassword(
         email: email.trim(),
         password: password,
       );
@@ -46,7 +48,7 @@ class AuthService {
     }
   }
 
-  Future<void> signOut() => _auth.signOut();
+  Future<void> signOut() => _firebaseAuth.signOut();
 }
 
 /// Maps Firebase Authentication error codes to short messages.

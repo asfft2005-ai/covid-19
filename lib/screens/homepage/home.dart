@@ -341,7 +341,7 @@ class _HomeState extends State<Home> {
                     ),
                   ),
                   SizedBox(
-                    height: 100,
+                    height: 116,
                     width: double.infinity,
                     child: ListView.builder(
                       scrollDirection: Axis.horizontal,
@@ -351,7 +351,7 @@ class _HomeState extends State<Home> {
                         return Container(
                           margin: const EdgeInsets.all(10),
                           padding: const EdgeInsets.all(10),
-                          height: 80,
+                          height: 96,
                           width: 165,
                           decoration: BoxDecoration(
                             color: Colors.white,
@@ -368,7 +368,7 @@ class _HomeState extends State<Home> {
                             mainAxisAlignment: MainAxisAlignment.start,
                             children: [
                               Image.asset('assets/images/${tip.image}',
-                                  scale: 20),
+                                  scale: 24),
                               const SizedBox(width: 10),
                               Expanded(
                                 child: Column(
@@ -377,6 +377,8 @@ class _HomeState extends State<Home> {
                                   children: [
                                     Text(
                                       tip.title,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
                                       style: const TextStyle(
                                         color: kPrimaryColor,
                                         fontSize: 15,
@@ -385,6 +387,8 @@ class _HomeState extends State<Home> {
                                     ),
                                     Text(
                                       tip.description,
+                                      maxLines: 3,
+                                      overflow: TextOverflow.ellipsis,
                                       style: const TextStyle(
                                         fontSize: 12,
                                       ),

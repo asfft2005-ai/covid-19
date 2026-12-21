@@ -4,7 +4,7 @@ import 'package:test123/screens/homepage/home.dart';
 import 'package:test123/services/auth_service.dart';
 import 'package:test123/utils/validators.dart';
 
-import 'widgets/loginButton.dart';
+import 'widgets/login_button.dart';
 
 class Login2 extends StatefulWidget {
   const Login2({super.key, this.authService});
@@ -63,6 +63,9 @@ class _Login2State extends State<Login2> {
           password: _passwordController.text,
         );
         if (!mounted) return;
+        setState(() {
+          _isLoading = false;
+        });
         Navigator.pushReplacement(
           context,
           MaterialPageRoute(builder: (context) => Home()),
@@ -73,6 +76,9 @@ class _Login2State extends State<Login2> {
           password: _passwordController.text,
         );
         if (!mounted) return;
+        setState(() {
+          _isLoading = false;
+        });
         await _showDialog(
           'Account created for ${_emailController.text.trim()}. You can now log in.',
         );
@@ -86,16 +92,16 @@ class _Login2State extends State<Login2> {
       }
     } on AuthException catch (error) {
       if (!mounted) return;
+      setState(() {
+        _isLoading = false;
+      });
       await _showDialog(error.message);
     } catch (_) {
       if (!mounted) return;
+      setState(() {
+        _isLoading = false;
+      });
       await _showDialog('Something went wrong. Try again.');
-    } finally {
-      if (mounted) {
-        setState(() {
-          _isLoading = false;
-        });
-      }
     }
   }
 
