@@ -27,7 +27,7 @@ android {
     }
 
     defaultConfig {
-        // Application ID stays on the existing Firebase Android app until Siffat decides the final name.
+        // Fixed application ID for the existing Firebase Android app.
         applicationId = "com.fight.covid19.fapp"
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
@@ -49,12 +49,15 @@ android {
     buildTypes {
         release {
             // Uses android/key.properties when it exists (see android/key.properties.example).
-            // Without a keystore, release builds fall back to debug signing for local testing.
+            // Without a keystore, release builds use the debug signing key so the APK can be installed.
             signingConfig = if (hasReleaseKeystore) {
                 signingConfigs.getByName("release")
             } else {
                 signingConfigs.getByName("debug")
             }
+            // Skipping code shrinking keeps the build light on low-memory machines.
+            isMinifyEnabled = false
+            isShrinkResources = false
         }
     }
 }

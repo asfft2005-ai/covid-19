@@ -66,10 +66,12 @@ flutter build appbundle --release
 
 ## Known open items
 
-- The app name (`test123`), Android label, application ID
-  (`com.fight.covid19.fapp`) and Android namespace (`com.example.test123`) wait
-  for a final naming decision. The label lives in
-  `android/app/src/main/res/values/strings.xml`.
+- The Android app label is `Covid-19` (in
+  `android/app/src/main/res/values/strings.xml`). The application ID is
+  `com.fight.covid19.fapp` and the Android namespace stays
+  `com.example.test123`.
+- No release keystore exists yet, so release builds use the debug signing key.
+  Add `android/key.properties` before publishing to Google Play.
 - Live worldwide cases come from the public `disease.sh` API. If the API is
   unreachable, the home screen shows an error with a retry button.
 - Help-line numbers are Indian national numbers (1075, 102, 108). Confirm the
