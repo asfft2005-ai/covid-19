@@ -1,7 +1,7 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:test123/const/const.dart';
-import 'package:test123/welcomeScrean/welcomeScreen.dart';
+import 'package:test123/welcome_screen/welcome_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -21,7 +21,7 @@ class MyApp extends StatelessWidget {
         primaryColor: kPrimaryColor,
         visualDensity: VisualDensity.adaptivePlatformDensity,
       ),
-      home: const WecomeScreen(),
+      home: const WelcomeScreen(),
     );
   }
 }

@@ -2,47 +2,54 @@ import 'package:material_ui/material_ui.dart';
 import 'package:test123/const/const.dart';
 import 'package:test123/loginPage/login2.dart';
 
-class WecomeScreen extends StatefulWidget {
-  const WecomeScreen({super.key});
+class WelcomeScreen extends StatefulWidget {
+  const WelcomeScreen({super.key});
 
   @override
-  _WecomeScreenState createState() => _WecomeScreenState();
+  State<WelcomeScreen> createState() => _WelcomeScreenState();
 }
 
-class _WecomeScreenState extends State<WecomeScreen> {
+class _WelcomeScreenState extends State<WelcomeScreen> {
   int _currentIndex = 0;
-  PageController _pageController = PageController();
+  final PageController _pageController = PageController();
 
-  List _images = [
+  static const List<String> _images = [
     'assets/images/person.png',
     'assets/images/001.jpeg',
     'assets/images/2.png',
   ];
-  List _titles = [
+  static const List<String> _titles = [
     'page 1',
     'The threat is the virus, not the people',
     'Be Informed\nBe Prepared\nBe Smart\nBe Safe'
   ];
 
-  void _changeIndex(index) {
+  @override
+  void dispose() {
+    _pageController.dispose();
+    super.dispose();
+  }
+
+  void _changeIndex(int index) {
     setState(() {
       _currentIndex = index;
-      print(_currentIndex);
     });
   }
 
-  void _controle(state) {
-    if (state == 'next') {
-      if (_currentIndex == 2) {
+  void _control(String action) {
+    if (action == 'next') {
+      if (_currentIndex == _titles.length - 1) {
         Navigator.pushReplacement(
-            context, MaterialPageRoute(builder: (context) => Login2()));
+            context, MaterialPageRoute(builder: (context) => const Login2()));
       } else {
         _pageController.nextPage(
-            duration: Duration(milliseconds: 300), curve: Curves.easeInOut);
+            duration: const Duration(milliseconds: 300),
+            curve: Curves.easeInOut);
       }
     } else {
       _pageController.previousPage(
-          duration: Duration(milliseconds: 300), curve: Curves.easeInOut);
+          duration: const Duration(milliseconds: 300),
+          curve: Curves.easeInOut);
     }
   }
 
@@ -52,7 +59,7 @@ class _WecomeScreenState extends State<WecomeScreen> {
       body: Stack(
         children: [
           Container(
-            decoration: BoxDecoration(
+            decoration: const BoxDecoration(
               gradient: LinearGradient(
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
@@ -62,42 +69,38 @@ class _WecomeScreenState extends State<WecomeScreen> {
                 ],
               ),
             ),
-            constraints: BoxConstraints.expand(),
+            constraints: const BoxConstraints.expand(),
             child: PageView.builder(
               onPageChanged: _changeIndex,
               controller: _pageController,
-              itemCount: 3,
+              itemCount: _titles.length,
               itemBuilder: (BuildContext context, int index) {
-                return Container(
-                  constraints: BoxConstraints.expand(),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Container(
-                        // margin:_changeIndex(index) const EdgeInsets.only(top: 60),
-                        height: 300,
-                        padding: const EdgeInsets.all(40.0),
-                        decoration: BoxDecoration(
-                          image: DecorationImage(
-                            image: AssetImage(_images[index]),
-                          ),
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Container(
+                      height: 300,
+                      padding: const EdgeInsets.all(40.0),
+                      decoration: BoxDecoration(
+                        image: DecorationImage(
+                          image: AssetImage(_images[index]),
                         ),
                       ),
-                      SizedBox(height: 60),
-                      Center(
-                        child: Text(
-                          _titles[index],
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 25,
-                            fontWeight: FontWeight.bold,
-                          ),
+                    ),
+                    const SizedBox(height: 60),
+                    Center(
+                      child: Text(
+                        _titles[index],
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 25,
+                          fontWeight: FontWeight.bold,
                         ),
-                      )
-                    ],
-                  ),
+                      ),
+                    )
+                  ],
                 );
               },
             ),
@@ -111,8 +114,8 @@ class _WecomeScreenState extends State<WecomeScreen> {
               children: [
                 _currentIndex >= 1
                     ? GestureDetector(
-                        onTap: () => _controle('previous'),
-                        child: Row(
+                        onTap: () => _control('previous'),
+                        child: const Row(
                           children: [
                             Icon(Icons.arrow_back_ios, color: Colors.white),
                             Text(
@@ -126,20 +129,21 @@ class _WecomeScreenState extends State<WecomeScreen> {
                           ],
                         ),
                       )
-                    : SizedBox(),
+                    : const SizedBox(),
                 GestureDetector(
-                  onTap: () => _controle('next'),
+                  onTap: () => _control('next'),
                   child: Row(
                     children: [
                       Text(
-                        _currentIndex == 2 ? "Login" : "Next",
-                        style: TextStyle(
+                        _currentIndex == _titles.length - 1 ? "Login" : "Next",
+                        style: const TextStyle(
                           color: Colors.white,
                           fontSize: 20,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
-                      Icon(Icons.arrow_forward_ios, color: Colors.white),
+                      const Icon(Icons.arrow_forward_ios,
+                          color: Colors.white),
                     ],
                   ),
                 )

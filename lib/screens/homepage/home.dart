@@ -1,35 +1,24 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:test123/const/const.dart';
+import 'package:test123/data/covid_content.dart';
+import 'package:test123/loginPage/login2.dart';
+import 'package:test123/services/auth_service.dart';
 
-class Home extends StatefulWidget {
-  @override
-  _HomeState createState() => _HomeState();
-}
+class Home extends StatelessWidget {
+  Home({super.key, AuthService? authService})
+      : _authService = authService ?? AuthService();
 
-class _HomeState extends State<Home> {
-  final List symptoms = ['Fever', 'Dry Cough', 'Headache', 'chest pain'];
-  final List symptomsImages = ['1.png', '2.png', '3.png', '4.png'];
+  final AuthService _authService;
 
-  final List prevention = [
-    'WASH',
-    'YOUR COUGH',
-    'Headache',
-    'chest pain',
-    'a2.png',
-    'a4.png',
-    'a1.png',
-    'a2.png'
-  ];
-  final List preventionImages = [
-    'a1.png',
-    'a2.png',
-    'a3.png',
-    'a4.png',
-    'a6.png',
-    'a8.png',
-    'a9.png',
-    'a10.png'
-  ];
+  Future<void> _signout(BuildContext context) async {
+    await _authService.signOut();
+    if (!context.mounted) return;
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(builder: (context) => const Login2()),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final Size size = MediaQuery.of(context).size;
@@ -42,7 +31,7 @@ class _HomeState extends State<Home> {
           color: kPrimaryColor,
           borderRadius: BorderRadius.circular(20),
         ),
-        child: Center(
+        child: const Center(
           child: Text(
             "HELP-LINE NUMBERS",
             style: TextStyle(
@@ -53,7 +42,7 @@ class _HomeState extends State<Home> {
           ),
         ),
       ),
-      backgroundColor: Color(0Xffeeeeee),
+      backgroundColor: const Color(0xFFEEEEEE),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -61,7 +50,7 @@ class _HomeState extends State<Home> {
             padding: const EdgeInsets.all(18),
             height: 280,
             width: double.infinity,
-            decoration: BoxDecoration(
+            decoration: const BoxDecoration(
               color: kPrimaryColor,
               borderRadius: BorderRadius.only(
                 bottomLeft: Radius.circular(30),
@@ -72,34 +61,43 @@ class _HomeState extends State<Home> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  SizedBox(height: 20),
-                  Text(
-                    "COVID 19",
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 28,
-                      fontWeight: FontWeight.bold,
-                    ),
+                  Row(
+                    children: [
+                      const Expanded(
+                        child: Text(
+                          "COVID 19",
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 28,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
+                      IconButton(
+                        tooltip: 'Sign out',
+                        onPressed: () => _signout(context),
+                        icon: const Icon(Icons.logout, color: Colors.white),
+                      ),
+                    ],
                   ),
-                  SizedBox(height: 20),
-                  Text(
-                    "Coronavirus Rellef Fund",
+                  const SizedBox(height: 10),
+                  const Text(
+                    "Coronavirus Relief Fund",
                     style: TextStyle(
                       color: Colors.white,
                       fontSize: 15,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
-                  SizedBox(height: 10),
-                  Text(
-                    "To this fund will help to stop the virues spread and give communitieson the font lines",
+                  const SizedBox(height: 10),
+                  const Text(
+                    "This fund helps stop the virus spread and supports communities on the front lines.",
                     style: TextStyle(
                       color: Colors.white,
                       fontSize: 15,
-                      // fontWeight: FontWeight.bold,
                     ),
                   ),
-                  SizedBox(height: 20),
+                  const SizedBox(height: 20),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceAround,
                     children: [
@@ -110,9 +108,9 @@ class _HomeState extends State<Home> {
                           color: Colors.white,
                           borderRadius: BorderRadius.circular(20),
                         ),
-                        child: Center(
+                        child: const Center(
                           child: Text(
-                            'X-Rax Scan',
+                            'X-Ray Scan',
                             style: TextStyle(
                               fontSize: 15,
                               fontWeight: FontWeight.bold,
@@ -127,7 +125,7 @@ class _HomeState extends State<Home> {
                           color: Colors.redAccent,
                           borderRadius: BorderRadius.circular(20),
                         ),
-                        child: Center(
+                        child: const Center(
                           child: Text(
                             'Plasma Donation',
                             style: TextStyle(
@@ -150,7 +148,7 @@ class _HomeState extends State<Home> {
                 Padding(
                   padding: const EdgeInsets.all(20.0),
                   child: Row(
-                    children: [
+                    children: const [
                       Text(
                         'Symptoms of ',
                         style: TextStyle(
@@ -174,24 +172,25 @@ class _HomeState extends State<Home> {
                   width: double.infinity,
                   child: ListView.builder(
                     scrollDirection: Axis.horizontal,
-                    itemCount: symptoms.length,
+                    itemCount: kSymptoms.length,
                     itemBuilder: (context, index) {
+                      final Symptom symptom = kSymptoms[index];
                       return Column(
                         children: [
                           Container(
-                            margin: EdgeInsets.all(10),
+                            margin: const EdgeInsets.all(10),
                             height: 100,
                             width: 100,
                             decoration: BoxDecoration(
                               image: DecorationImage(
                                 image: AssetImage(
-                                    'assets/images/' + symptomsImages[index]),
+                                    'assets/images/${symptom.image}'),
                                 fit: BoxFit.none,
                                 scale: 25,
                               ),
                               color: Colors.white,
                               borderRadius: BorderRadius.circular(20),
-                              boxShadow: [
+                              boxShadow: const [
                                 BoxShadow(
                                   color: Colors.black38,
                                   blurRadius: 10,
@@ -201,8 +200,8 @@ class _HomeState extends State<Home> {
                             ),
                           ),
                           Text(
-                            symptoms[index],
-                            style: TextStyle(
+                            symptom.title,
+                            style: const TextStyle(
                               fontSize: 15,
                               fontWeight: FontWeight.w700,
                             ),
@@ -212,8 +211,8 @@ class _HomeState extends State<Home> {
                     },
                   ),
                 ),
-                Padding(
-                  padding: const EdgeInsets.all(20.0),
+                const Padding(
+                  padding: EdgeInsets.all(20.0),
                   child: Text(
                     'Prevention ',
                     style: TextStyle(
@@ -227,17 +226,18 @@ class _HomeState extends State<Home> {
                   width: double.infinity,
                   child: ListView.builder(
                     scrollDirection: Axis.horizontal,
-                    itemCount: prevention.length,
+                    itemCount: kPreventionTips.length,
                     itemBuilder: (context, index) {
+                      final PreventionTip tip = kPreventionTips[index];
                       return Container(
-                        margin: EdgeInsets.all(10),
-                        padding: EdgeInsets.all(10),
+                        margin: const EdgeInsets.all(10),
+                        padding: const EdgeInsets.all(10),
                         height: 80,
                         width: 165,
                         decoration: BoxDecoration(
                           color: Colors.white,
                           borderRadius: BorderRadius.circular(20),
-                          boxShadow: [
+                          boxShadow: const [
                             BoxShadow(
                               color: Colors.black38,
                               blurRadius: 10,
@@ -249,28 +249,29 @@ class _HomeState extends State<Home> {
                           mainAxisAlignment: MainAxisAlignment.start,
                           children: [
                             Image.asset(
-                                'assets/images/' + preventionImages[index],
-                                scale: 20),
-                            SizedBox(width: 10),
-                            Column(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  prevention[index],
-                                  style: TextStyle(
-                                    color: kPrimaryColor,
-                                    fontSize: 15,
-                                    fontWeight: FontWeight.w700,
+                                'assets/images/${tip.image}', scale: 20),
+                            const SizedBox(width: 10),
+                            Expanded(
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    tip.title,
+                                    style: const TextStyle(
+                                      color: kPrimaryColor,
+                                      fontSize: 15,
+                                      fontWeight: FontWeight.w700,
+                                    ),
                                   ),
-                                ),
-                                Text(
-                                  prevention[index],
-                                  style: TextStyle(
-                                    fontSize: 13,
+                                  Text(
+                                    tip.description,
+                                    style: const TextStyle(
+                                      fontSize: 12,
+                                    ),
                                   ),
-                                ),
-                              ],
+                                ],
+                              ),
                             ),
                           ],
                         ),
@@ -279,14 +280,14 @@ class _HomeState extends State<Home> {
                   ),
                 ),
                 Container(
-                  margin: EdgeInsets.all(10),
-                  padding: EdgeInsets.all(10),
+                  margin: const EdgeInsets.all(10),
+                  padding: const EdgeInsets.all(10),
                   height: 80,
                   width: double.infinity,
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(20),
-                    boxShadow: [
+                    boxShadow: const [
                       BoxShadow(
                         color: Colors.black38,
                         blurRadius: 10,
@@ -298,8 +299,8 @@ class _HomeState extends State<Home> {
                     mainAxisAlignment: MainAxisAlignment.start,
                     children: [
                       Image.asset('assets/images/maps.png', scale: 20),
-                      SizedBox(width: 10),
-                      Column(
+                      const SizedBox(width: 10),
+                      const Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -325,15 +326,15 @@ class _HomeState extends State<Home> {
                           ),
                         ],
                       ),
-                      Spacer(),
-                      Icon(
+                      const Spacer(),
+                      const Icon(
                         Icons.arrow_forward_ios,
                         color: Colors.grey,
                       )
                     ],
                   ),
                 ),
-                SizedBox(height: 90),
+                const SizedBox(height: 90),
               ],
             ),
           ),
