@@ -55,9 +55,9 @@ android {
             } else {
                 signingConfigs.getByName("debug")
             }
-            // Skipping code shrinking keeps the build light on low-memory machines.
-            isMinifyEnabled = false
-            isShrinkResources = false
+            // R8 code shrinking and unused resource removal make smaller APKs.
+            isMinifyEnabled = true
+            isShrinkResources = true
         }
     }
 }
