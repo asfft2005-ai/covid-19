@@ -18,6 +18,13 @@ class PreventionTip {
   final String image;
 }
 
+class Helpline {
+  const Helpline({required this.number, required this.label});
+
+  final String number;
+  final String label;
+}
+
 const List<Symptom> kSymptoms = [
   Symptom(title: 'Fever', image: '1.png'),
   Symptom(title: 'Dry Cough', image: '2.png'),
@@ -48,8 +55,8 @@ const List<PreventionTip> kPreventionTips = [
   ),
 ];
 
-const List<String> kHelplineNumbers = [
-  '1075 - National health helpline (India)',
-  '102 - Ambulance (India)',
-  '108 - Emergency response (India)',
+const List<Helpline> kHelplines = [
+  Helpline(number: '1075', label: 'National health helpline (India)'),
+  Helpline(number: '102', label: 'Ambulance (India)'),
+  Helpline(number: '108', label: 'Emergency response (India)'),
 ];

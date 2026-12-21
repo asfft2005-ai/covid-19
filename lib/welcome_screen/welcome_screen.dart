@@ -36,25 +36,25 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
     });
   }
 
-  void _control(String action) {
-    if (action == 'next') {
-      if (_currentIndex == _titles.length - 1) {
-        Navigator.pushReplacement(
-            context, MaterialPageRoute(builder: (context) => const Login2()));
-      } else {
-        _pageController.nextPage(
-            duration: const Duration(milliseconds: 300),
-            curve: Curves.easeInOut);
-      }
+  void _next() {
+    if (_currentIndex == _titles.length - 1) {
+      Navigator.pushReplacement(
+          context, MaterialPageRoute(builder: (context) => const Login2()));
     } else {
-      _pageController.previousPage(
+      _pageController.nextPage(
           duration: const Duration(milliseconds: 300),
           curve: Curves.easeInOut);
     }
   }
 
+  void _previous() {
+    _pageController.previousPage(
+        duration: const Duration(milliseconds: 300), curve: Curves.easeInOut);
+  }
+
   @override
   Widget build(BuildContext context) {
+    final bool isLastPage = _currentIndex == _titles.length - 1;
     return Scaffold(
       body: Stack(
         children: [
@@ -70,84 +70,93 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
               ),
             ),
             constraints: const BoxConstraints.expand(),
-            child: PageView.builder(
-              onPageChanged: _changeIndex,
-              controller: _pageController,
-              itemCount: _titles.length,
-              itemBuilder: (BuildContext context, int index) {
-                return Column(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Container(
-                      height: 300,
-                      padding: const EdgeInsets.all(40.0),
-                      decoration: BoxDecoration(
-                        image: DecorationImage(
-                          image: AssetImage(_images[index]),
+            child: SafeArea(
+              child: PageView.builder(
+                onPageChanged: _changeIndex,
+                controller: _pageController,
+                itemCount: _titles.length,
+                itemBuilder: (BuildContext context, int index) {
+                  return SingleChildScrollView(
+                    padding: const EdgeInsets.fromLTRB(24, 24, 24, 80),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Container(
+                          height: 260,
+                          margin: const EdgeInsets.only(top: 40),
+                          padding: const EdgeInsets.all(40.0),
+                          decoration: BoxDecoration(
+                            image: DecorationImage(
+                              image: AssetImage(_images[index]),
+                            ),
+                          ),
                         ),
-                      ),
+                        const SizedBox(height: 40),
+                        Text(
+                          _titles[index],
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 25,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ],
                     ),
-                    const SizedBox(height: 60),
-                    Center(
-                      child: Text(
-                        _titles[index],
-                        textAlign: TextAlign.center,
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 25,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    )
-                  ],
-                );
-              },
+                  );
+                },
+              ),
             ),
           ),
           Positioned(
             bottom: 15,
             left: 15,
             right: 15,
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                _currentIndex >= 1
-                    ? GestureDetector(
-                        onTap: () => _control('previous'),
-                        child: const Row(
-                          children: [
-                            Icon(Icons.arrow_back_ios, color: Colors.white),
-                            Text(
-                              "Previous",
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 20,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                          ],
-                        ),
-                      )
-                    : const SizedBox(),
-                GestureDetector(
-                  onTap: () => _control('next'),
-                  child: Row(
-                    children: [
-                      Text(
-                        _currentIndex == _titles.length - 1 ? "Login" : "Next",
-                        style: const TextStyle(
-                          color: Colors.white,
+            child: SafeArea(
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  if (_currentIndex >= 1)
+                    TextButton.icon(
+                      onPressed: _previous,
+                      style: TextButton.styleFrom(
+                        foregroundColor: Colors.white,
+                      ),
+                      icon: const Icon(Icons.arrow_back_ios),
+                      label: const Text(
+                        "Previous",
+                        style: TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
-                      const Icon(Icons.arrow_forward_ios,
-                          color: Colors.white),
-                    ],
+                    )
+                  else
+                    const SizedBox(),
+                  TextButton(
+                    onPressed: _next,
+                    style: TextButton.styleFrom(
+                      foregroundColor: Colors.white,
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          isLastPage ? "Login" : "Next",
+                          style: const TextStyle(
+                            fontSize: 20,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        const SizedBox(width: 4),
+                        Icon(isLastPage
+                            ? Icons.login
+                            : Icons.arrow_forward_ios),
+                      ],
+                    ),
                   ),
-                )
-              ],
+                ],
+              ),
             ),
           )
         ],
